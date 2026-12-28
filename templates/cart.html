@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Foodie - My Cart</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fffaf5;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid #ddd;
+            padding: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        .item img {
+            width: 90px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .btn {
+            background: #e63920;
+            color: white;
+            padding: 9px 13px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .remove { background: #dc2626; }
+
+        .total {
+            font-size: 24px;
+            text-align: right;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🛒 Your Food Cart</h1>
+
+    {% if items %}
+
+        {% for item in items %}
+
+        <div class="item">
+
+            <img src="{{ item.image }}" alt="{{ item.name }}">
+
+            <div style="flex:1">
+                <h3>{{ item.name }}</h3>
+                <p>Price: ₹{{ item.price }}</p>
+                <p>Subtotal: ₹{{ item.subtotal }}</p>
+            </div>
+
+            <a class="btn" href="/update/{{ item.id }}/decrease">-</a>
+
+            <strong>{{ item.quantity }}</strong>
+
+            <a class="btn" href="/update/{{ item.id }}/increase">+</a>
+
+            <a class="btn remove" href="/remove/{{ item.id }}">Remove</a>
+
+        </div>
+
+        {% endfor %}
+
+        <p class="total">Total: ₹{{ total }}</p>
+
+        <a class="btn" href="/">Add More Food</a>
+        <a class="btn" href="/checkout">Order Now</a>
+
+    {% else %}
+
+        <h3>Your cart is empty!</h3>
+        <a class="btn" href="/">Explore Food Menu</a>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

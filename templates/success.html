@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Foodie - Order Success</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0fdf4;
+            text-align: center;
+            padding: 50px 15px;
+        }
+
+        .box {
+            background: white;
+            max-width: 500px;
+            margin: auto;
+            padding: 35px;
+            border-radius: 12px;
+        }
+
+        h1 { color: #16a34a; }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            background: #e63920;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h1>✓ Order Placed Successfully!</h1>
+
+    <h2>Thank You, {{ order.name }}!</h2>
+
+    <p>Your food order has been received.</p>
+
+    <p><strong>Mobile:</strong> {{ order.phone }}</p>
+
+    <p><strong>Delivery Address:</strong> {{ order.address }}</p>
+
+    <h2>Total: ₹{{ order.total }}</h2>
+
+    <a href="/">Order More Food</a>
+
+</div>
+
+</body>
+</html>
